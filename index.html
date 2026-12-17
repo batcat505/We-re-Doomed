@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Left Until Your Doom</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <img src="assets/time-left-doom.png" alt="Time left until your doom:" class="banner" />
+    <div id="clock" class="clock">00d 00h 00m 00s</div>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <div class="hud">
+        <span>SCORE: <strong id="score">0</strong></span>
+        <span>BEST: <strong id="best">0</strong></span>
+        <span>COMBO: <strong id="combo">1x</strong></span>
+        <span>WAVE: <strong id="wave">1</strong></span>
+        <span>HULL: <strong id="hull">100%</strong></span>
+        <span>SHIELD: <strong id="shield">OFF</strong></span>
+        <span>DASH: <strong id="dash">RDY</strong></span>
+      </div>
+
+      <div class="stage">
+        <canvas id="canvas" width="760" height="420"></canvas>
+
+        <div id="startScreen" class="overlay">
+          <h1 class="overlay-title">We're Doomed</h1>
+          <p class="overlay-text">Dodge shards, heavy debris, and seekers. Thread close passes to build your combo.</p>
+          <p class="overlay-keys">WASD / Arrows: Move • Shift / Space: Dash • P: Pause • M: Mute</p>
+          <button id="playBtn" class="btn-red" type="button">PLAY</button>
+        </div>
+
+        <div id="pauseScreen" class="overlay hidden">
+          <h2 class="overlay-title">PAUSED</h2>
+          <p class="overlay-text">Press P or click below to jump back in.</p>
+          <button id="resumeBtn" class="btn-red" type="button">RESUME</button>
+        </div>
+
+        <div id="endScreen" class="overlay hidden">
+          <h2 class="overlay-title red-text">HULL BREACHED</h2>
+          <p id="endScore" class="overlay-text">Score: 0</p>
+          <button id="retryBtn" class="btn-red" type="button">TRY AGAIN</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="board-head">
+        <h2>Leaderboard</h2>
+      </div>
+      <div class="name-box">
+        <label for="playerName">Player</label>
+        <input id="playerName" type="text" maxlength="16" placeholder="PLAYER 1" />
+      </div>
+      <ol id="leaderboard" class="board"></ol>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p id="doomQuote" class="doom-quote"></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
