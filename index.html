@@ -3,66 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Time Left Until Your Doom</title>
+  <title>We're doomed...</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="hero">
-    <img src="assets/time-left-doom.png" alt="Time left until your doom:" class="banner" />
-    <div id="clock" class="clock">00d 00h 00m 00s</div>
+  <header class="doom-banner">
+    <p class="doom-label">Time left until your doom:</p>
+    <p id="doomCountdown" class="doom-countdown" aria-live="polite">00d 00h 00m 00s</p>
   </header>
 
-  <main class="page">
-    <section class="panel">
-      <div class="hud">
-        <span>SCORE: <strong id="score">0</strong></span>
-        <span>BEST: <strong id="best">0</strong></span>
-        <span>COMBO: <strong id="combo">1x</strong></span>
-        <span>WAVE: <strong id="wave">1</strong></span>
-        <span>HULL: <strong id="hull">100%</strong></span>
-        <span>SHIELD: <strong id="shield">OFF</strong></span>
-        <span>DASH: <strong id="dash">RDY</strong></span>
+  <main class="game-layout">
+    <section class="game-column">
+      <div class="hud-bar" role="region" aria-label="Game status">
+        <div class="hud-item"><span>SCORE</span><strong id="hudScore">0</strong></div>
+        <div class="hud-item"><span>BEST</span><strong id="hudBest">0</strong></div>
+        <div class="hud-item"><span>COMBO</span><strong id="hudCombo">1x</strong></div>
+        <div class="hud-item"><span>WAVE</span><strong id="hudWave">1</strong></div>
+        <div class="hud-item"><span>HULL</span><strong id="hudHull">100%</strong></div>
+        <div class="hud-item"><span>SHIELD</span><strong id="hudShield">OFF</strong></div>
+        <div class="hud-item"><span>DASH</span><strong id="hudDash">RDY</strong></div>
       </div>
 
-      <div class="stage">
-        <canvas id="canvas" width="760" height="420"></canvas>
+      <div class="stage-wrap">
+        <canvas id="gameCanvas" width="900" height="540"></canvas>
 
-        <div id="startScreen" class="overlay">
-          <h1 class="overlay-title">We're Doomed</h1>
-          <p class="overlay-text">Dodge shards, heavy debris, and seekers. Thread close passes to build your combo.</p>
-          <p class="overlay-keys">WASD / Arrows: Move • Shift / Space: Dash • P: Pause • M: Mute</p>
-          <button id="playBtn" class="btn-red" type="button">PLAY</button>
-        </div>
-
-        <div id="pauseScreen" class="overlay hidden">
-          <h2 class="overlay-title">PAUSED</h2>
-          <p class="overlay-text">Press P or click below to jump back in.</p>
-          <button id="resumeBtn" class="btn-red" type="button">RESUME</button>
-        </div>
-
-        <div id="endScreen" class="overlay hidden">
-          <h2 class="overlay-title red-text">HULL BREACHED</h2>
-          <p id="endScore" class="overlay-text">Score: 0</p>
-          <button id="retryBtn" class="btn-red" type="button">TRY AGAIN</button>
+        <div id="overlay" class="overlay visible">
+          <div class="overlay-card">
+            <h1 id="overlayTitle">We're Doomed</h1>
+            <p id="overlayDesc" class="overlay-desc">
+              Dodge shards, heavy debris, and seekers. Thread close passes to build your combo.
+            </p>
+            <p class="controls-hint">WASD / Arrows: Move • Shift / Space: Dash • M: Mute</p>
+            <button id="playBtn" class="btn-primary" type="button">PLAY</button>
+          </div>
         </div>
       </div>
+
+      <footer class="quote-bar">
+        <blockquote id="doomQuote">"Doom's plans span further than your short breath."</blockquote>
+      </footer>
     </section>
 
-    <aside class="panel">
-      <div class="board-head">
-        <h2>Leaderboard</h2>
-      </div>
-      <div class="name-box">
-        <label for="playerName">Player</label>
-        <input id="playerName" type="text" maxlength="16" placeholder="PLAYER 1" />
-      </div>
-      <ol id="leaderboard" class="board"></ol>
+    <aside class="leaderboard-panel" aria-label="Leaderboard">
+      <h2>Leaderboard</h2>
+      <label class="player-label" for="playerNameInput">Player</label>
+      <input
+        id="playerNameInput"
+        class="player-input"
+        type="text"
+        maxlength="16"
+        value="PLAYER 1"
+        autocomplete="off"
+      />
+      <ol id="leaderboardList" class="leaderboard-list">
+        <li class="empty-state">No scores yet.</li>
+      </ol>
     </aside>
   </main>
-
-  <footer class="footer">
-    <p id="doomQuote" class="doom-quote"></p>
-  </footer>
 
   <script src="app.js"></script>
 </body>

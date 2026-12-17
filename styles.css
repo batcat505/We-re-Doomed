@@ -1,224 +1,233 @@
-@font-face {
-  font-family: "Amazdoomright";
-  src: url("assets/Amazdoomright.woff2") format("woff2"),
-       url("assets/Amazdoomright.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+:root {
+  --bg: #07090f;
+  --panel: #0e1320;
+  --panel-border: #1e2940;
+  --text: #eef3ff;
+  --muted: #9aa8c7;
+  --accent: #e11d48;
+  --accent-hover: #f43f5e;
+  --ok: #34d399;
 }
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  background:
-    linear-gradient(rgba(6, 10, 9, 0.78), rgba(5, 7, 10, 0.88)),
-    url("assets/bg-doom.png") center / cover fixed no-repeat;
-  color: #edf2f7;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  margin: 0;
   min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.hero {
+.doom-banner {
   text-align: center;
-  padding: 12px 16px 14px;
-  background: rgba(8, 14, 12, 0.88);
-  border-bottom: 3px solid #dc2626;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid #4c0519;
+  background: radial-gradient(circle at top, rgba(225, 29, 72, 0.2), transparent 70%);
 }
 
-.banner {
-  display: block;
-  max-width: min(740px, 92vw);
-  width: 100%;
-  height: auto;
-  margin: 4px auto 12px;
-  transform: translateY(18px);
-  filter: drop-shadow(0 0 14px rgba(34, 197, 94, 0.75)) drop-shadow(0 0 24px rgba(16, 185, 129, 0.4));
+.doom-label {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fda4af;
 }
 
-.clock {
-  font-family: "Amazdoomright", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: clamp(2.4rem, 7vw, 4.8rem);
-  color: #ff2a2a;
-  text-shadow:
-    0 0 14px rgba(255, 42, 42, 0.9),
-    0 0 32px rgba(239, 68, 68, 0.7),
-    0 0 54px rgba(220, 38, 38, 0.48),
-    0 2px 0 #180404;
-  letter-spacing: 0.05em;
-  margin-top: 8px;
+.doom-countdown {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #ff2a55;
+  text-shadow: 0 0 18px rgba(255, 42, 85, 0.45);
 }
 
-.page {
-  max-width: 1140px;
-  margin: 14px auto 16px;
-  padding: 0 16px;
+.game-layout {
+  max-width: 1220px;
+  margin: 20px auto;
+  padding: 0 16px 28px;
   display: grid;
-  grid-template-columns: 1fr 290px;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 18px;
+  align-items: start;
 }
 
-@media (max-width: 920px) {
-  .page {
-    grid-template-columns: 1fr;
-  }
+.game-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.panel {
-  background: rgba(11, 16, 15, 0.9);
-  border: 1px solid #2b3834;
-  border-radius: 8px;
-  padding: 14px;
-}
-
-.hud {
+.hud-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 12px;
-  margin-bottom: 10px;
-  padding: 9px 12px;
-  background: #080c0b;
-  border: 1px solid #1e2926;
-  border-radius: 6px;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   font-size: 0.85rem;
 }
 
-.stage {
-  position: relative;
+.hud-item span {
+  color: var(--muted);
+  margin-right: 6px;
 }
 
-canvas {
+.hud-item strong {
+  color: var(--text);
+}
+
+.stage-wrap {
+  position: relative;
   width: 100%;
-  height: auto;
+  aspect-ratio: 900 / 540;
+  background: #040711;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
   display: block;
-  background: #03060c;
-  border: 2px solid #25344d;
-  border-radius: 6px;
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(5, 8, 15, 0.85);
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: none;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  background: rgba(4, 7, 17, 0.72);
   padding: 20px;
-  gap: 12px;
 }
 
-.overlay-title {
-  font-family: "Amazdoomright", Impact, sans-serif;
-  font-size: 2.3rem;
-  letter-spacing: 0.06em;
-  color: #f8fafc;
-}
-
-.red-text {
-  color: #ef4444;
-}
-
-.overlay-text {
-  color: #cbd5e1;
-  max-width: 440px;
-  font-size: 0.95rem;
-}
-
-.overlay-keys {
-  color: #94a3b8;
-  font-size: 0.82rem;
-  margin-bottom: 6px;
-}
-
-.board-head {
-  margin-bottom: 10px;
-}
-
-.board-head h2 {
-  font-size: 1.1rem;
-}
-
-.name-box {
-  margin-bottom: 10px;
-}
-
-.name-box label {
-  display: block;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  margin-bottom: 4px;
-}
-
-#playerName {
-  width: 100%;
-  padding: 7px 9px;
-  border-radius: 5px;
-  border: 1px solid #2b3834;
-  background: #080c0b;
-  color: #f8fafc;
-  font-family: inherit;
-  font-size: 0.85rem;
-}
-
-.board {
-  padding-left: 20px;
+.overlay.visible {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-size: 0.84rem;
 }
 
-.board li {
-  background: #080c0b;
-  border: 1px solid #1e2926;
-  padding: 7px 10px;
-  border-radius: 5px;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.btn-red {
-  padding: 10px 20px;
-  border-radius: 6px;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  background: #dc2626;
-  color: #fff;
-  border: none;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
-}
-
-.btn-red:hover {
-  background: #b91c1c;
-}
-
-.footer {
-  max-width: 1140px;
-  margin: 0 auto 22px;
-  padding: 12px 16px;
+.overlay-card {
+  max-width: 480px;
   text-align: center;
-  background: rgba(8, 14, 12, 0.85);
-  border: 1px solid #2b3834;
-  border-radius: 8px;
+  padding: 24px 26px;
+  background: rgba(14, 19, 32, 0.94);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
 }
 
-.doom-quote {
-  color: #cbd5e1;
-  font-size: 0.88rem;
+.overlay-card h1 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+}
+
+.overlay-desc {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.controls-hint {
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #e2e8f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
   line-height: 1.45;
 }
 
-.hidden {
-  display: none;
+.btn-primary {
+  padding: 11px 28px;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.quote-bar {
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.quote-bar blockquote {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.leaderboard-panel {
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+}
+
+.leaderboard-panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.player-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.player-input {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: #07090f;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.leaderboard-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text);
+}
+
+.leaderboard-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.92rem;
+}
+
+.leaderboard-list li.empty-state {
+  list-style: none;
+  padding-left: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
 }
